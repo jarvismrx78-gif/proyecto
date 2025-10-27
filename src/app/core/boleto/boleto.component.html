@@ -1,0 +1,85 @@
+<div class="card-container">
+  <div class="card">
+    <h2 class="card-title">🎟️ Venta de Boletos</h2>
+
+    @if (error()) {
+      <div class="error-message">⚠️ {{ error() }}</div>
+    }
+
+    <div class="table-actions">
+      <input
+        type="text"
+        class="input-busqueda"
+        placeholder="🔍 Buscar comprador..."
+        [value]="filtro()"
+        (input)="onBuscar($event)"
+      />
+
+      <button class="btn-agregar" (click)="onAdd()">＋ Nuevo Boleto</button>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Comprador</th>
+            <th>Evento</th>
+            <th>Fecha</th>
+            <th>Monto (Bs)</th>
+            <th>QR</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (boleto of boletosPaginados(); track boleto.id) {
+            <tr>
+              <td>{{ boleto.comprador }}</td>
+              <td>{{ boleto.evento }}</td>
+              <td>{{ boleto.fechaCompra }}</td>
+              <td>{{ boleto.monto }}</td>
+              <td>
+                <img [src]="boleto.qrDataUrl" alt="QR de boleto" width="60">
+              </td>
+              <td class="acciones">
+                <button class="btn-icon editar" (click)="onEditar(boleto)">✏️</button>
+                <button class="btn-icon eliminar" (click)="onEliminar($event, boleto.id)">🗑️</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="text-center text-muted">No hay boletos registrados</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <nav class="pagination-container">
+      <ul class="pagination">
+        <li class="page-item" [class.disabled]="page() === 1">
+          <span class="page-link" (click)="prevPage()">&lt;</span>
+        </li>
+
+        @for (p of paginasArray(); track p) {
+          <li class="page-item" [class.active]="page() === p">
+            <span class="page-link" (click)="goToPage(p)">{{ p }}</span>
+          </li>
+        }
+
+        <li class="page-item" [class.disabled]="page() === totalPages()">
+          <span class="page-link" (click)="nextPage()">&gt;</span>
+        </li>
+      </ul>
+    </nav>
+
+
+    @if (modal()) {
+      <div class="modal-overlay">
+        <app-from-bole [data]="itemSelect()" (salir)="onClose()"></app-from-bole>
+      </div>
+    }
+  </div>
+</div>
+
+-->

@@ -1,0 +1,140 @@
+/* === PANEL PRINCIPAL === */
+.form-card {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(102, 252, 241, 0.15);
+  backdrop-filter: blur(12px);
+  color: #e9e6e6;
+  font-family: "Poppins", sans-serif;
+  animation: fadeIn 0.6s ease;
+}
+
+/* === CABECERA === */
+p-panel::ng-deep .p-panel-header {
+  background: rgba(102, 252, 241, 0.15);
+  border-radius: 15px 15px 0 0;
+  text-align: center;
+  color: #66fcf1;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(102, 252, 241, 0.5);
+  padding: 15px 0;
+}
+
+/* === FORMULARIO === */
+.form-wrapper {
+  margin-top: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  color: #66fcf1;
+  margin-bottom: 6px;
+  font-weight: 500;
+  text-shadow: 0 0 5px rgba(102, 252, 241, 0.4);
+}
+
+/* === CAMPOS DE ENTRADA === */
+.form-group input,
+.form-group select {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid #45a29e;
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: #fff;
+  outline: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+  border-color: #66fcf1;
+  box-shadow: 0 0 10px #66fcf1;
+}
+
+/* === MENSAJES DE ERROR === */
+.error-message {
+  background: rgba(255, 0, 0, 0.15);
+  border-left: 5px solid #ff6b6b;
+  color: #ff6b6b;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  animation: shake 0.3s ease;
+}
+
+.error-text {
+  color: #ff7777;
+  font-size: 0.9rem;
+  margin-top: 5px;
+  font-style: italic;
+}
+
+/* === BOTONES === */
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.form-actions button {
+  flex: 1;
+  border-radius: 30px;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+button[label*="Guardar"] {
+  background: #45a29e;
+  color: #0b0c10;
+}
+
+button[label*="Guardar"]:hover {
+  background: #66fcf1;
+  box-shadow: 0 0 15px #66fcf1;
+}
+
+button[label*="Cancelar"] {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e9e6e6;
+  border: 2px solid #45a29e;
+}
+
+button[label*="Cancelar"]:hover {
+  background: #ff6b6b;
+  color: #fff;
+  border-color: #ff6b6b;
+  box-shadow: 0 0 15px #ff6b6b;
+}
+
+/* === ANIMACIONES === */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}

@@ -1,0 +1,86 @@
+@if (error()) {
+  <div style="color:brown" class="error">
+    Error: {{ error() }}
+  </div>
+}
+
+
+<input
+  type="text"
+  placeholder="Buscar salón por nombre o descripción"
+  [value]="filtro()"
+  (input)="onBuscar($event)"
+  class="input-busqueda"
+/>
+
+<button (click)="onAdd()">+</button>
+
+<table class="table table-success table-striped">
+  <thead>
+    <tr>
+      <!--<th scope="col">Id</th>-->
+      <th scope="col">Nombre</th>
+      <th scope="col">Descripción</th>
+      <th scope="col">Celular</th>
+      <th scope="col">Imagen</th>
+      <th scope="col">Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (salon of salonesPaginados(); track salon.id) {
+      <tr>
+        <!--<th scope="row">{{ salon.id }}</th>-->
+        <td>{{ salon.nombre }}</td>
+        <td>{{ salon.descripcion }}</td>
+        <td>{{ salon.celular }}</td>
+        <td>
+          @if (salon.imagen) {
+            <img [src]="salon.imagen" alt="Imagen salón" width="70" height="70" style="border-radius: 10px;">
+          } @else {
+            <span class="text-muted">Sin imagen</span>
+          }
+        </td>
+        <td>
+          <button (click)="onEliminar($event, salon.id)">🚮</button>
+          <button (click)="onEditar(salon)">✏️ editar</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="5" class="text-center text-muted">
+          No hay salones registrados
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<nav aria-label="Page navigation">
+  <ul class="pagination">
+    <li class="page-item" [class.disabled]="page() === 1">
+      <span class="page-link" (click)="prevPage()">&lt;</span>
+    </li>
+
+    @for (p of paginasArray(); track p) {
+      <li class="page-item" [class.active]="page() === p">
+        <span class="page-link" (click)="goToPage(p)">{{ p }}</span>
+      </li>
+    }
+
+    <li class="page-item" [class.disabled]="page() === totalPages()">
+      <span class="page-link" (click)="nextPage()">&gt;</span>
+    </li>
+  </ul>
+</nav>
+
+<!-- 🪟 Modal -->
+@if (modal()) {
+  <div class="modal-overlay">
+    @if (formVisible) {
+      <app-form-age [data]="itemSelect()" (salir)="onClose()"></app-form-age>
+    }
+    @if (dialogVisible) {
+      <app-dialog texto="¿Estás seguro de eliminar este salón?" (confirm)="confirmacion($event)"></app-dialog>
+    }
+  </div>
+}

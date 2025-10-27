@@ -1,0 +1,80 @@
+<div class="contenedor-manteleria">
+  @if (error()) {
+    <div class="alerta-error">
+      Error: {{ error() }}
+    </div>
+  }
+
+  <div class="card-lista">
+    <h2 class="titulo-card">Lista de Manteles</h2>
+
+    <!-- Buscador -->
+    <div class="barra-busqueda">
+      <input
+        type="text"
+        placeholder="Buscar por nombre, color o precio"
+        [value]="filtro()"
+        (input)="onBuscar($event)"
+        class="input-busqueda"
+      />
+      <button class="btn-agregar" (click)="onAdd()">+</button>
+    </div>
+
+    <!-- Tabla -->
+    <div class="tabla-contenedor">
+      <table class="tabla-manteles">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Color</th>
+            <th>Precio</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (m of mantelesPaginados(); track m.id) {
+            <tr>
+              <td>{{ m.nombre }}</td>
+              <td>{{ m.color }}</td>
+              <td>{{ m.precio }}</td>
+              <td>
+                <button class="btn-accion eliminar" (click)="onEliminar($event, m.id)">🚮</button>
+                <button class="btn-accion editar" (click)="onEditar(m)">Editar</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="mensaje-vacio">No hay manteles registrados</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Paginación -->
+    <div class="paginacion">
+      <button [disabled]="page() === 1" (click)="prevPage()">&lt;</button>
+      @for (p of paginasArray(); track p) {
+        <button
+          [class.activo]="page() === p"
+          (click)="goToPage(p)"
+        >
+          {{ p }}
+        </button>
+      }
+      <button [disabled]="page() === totalPages()" (click)="nextPage()">&gt;</button>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  @if (modal()) {
+    <div class="modal-overlay">
+      @if (formVisible) {
+        <app-form-manteleria [data]="itemSelect()" (salir)="onClose()"></app-form-manteleria>
+      }
+      @if (dialogVisible) {
+        <app-dialog texto="¿Estás seguro de eliminar?" (confirm)="confirmacion($event)"></app-dialog>
+      }
+    </div>
+  }
+</div>

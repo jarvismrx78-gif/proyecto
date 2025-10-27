@@ -1,0 +1,50 @@
+<p-panel header="Ingrese datos" class="panel-datos">
+  <ng-template #icons>
+    <button icon="pi pi-times" rounded="true" (click)="onSalir()"></button>
+  </ng-template>
+
+  <div>
+    <div style="color:red">
+      {{ error() }}
+    </div>
+
+    <form [formGroup]="datosFormGroup" (submit)="enviar()" class="formulario">
+      @if (datosFormGroup) {
+
+        <!-- Material -->
+        <div>
+          <label for="material">Material:</label>
+          <input formControlName="material" type="text" id="material" placeholder="Material del mueble">
+          @if (hasError('material')) {
+            <div class="error-texto">{{ getErrorMessage('material') }}</div>
+          }
+        </div>
+
+        <!-- Cantidad -->
+        <div>
+          <label for="cantidad">Cantidad:</label>
+          <input formControlName="cantidad" type="text" id="cantidad" placeholder="Cantidad">
+          @if (hasError('cantidad')) {
+            <div class="error-texto">{{ getErrorMessage('cantidad') }}</div>
+          }
+        </div>
+
+        <!-- Precio Unitario -->
+        <div>
+          <label for="precioU">Precio Unitario:</label>
+          <input formControlName="precioU" type="text" id="precioU" placeholder="Precio Unitario">
+          @if (hasError('precioU')) {
+            <div class="error-texto">{{ getErrorMessage('precioU') }}</div>
+          }
+        </div>
+
+        <!-- Botón Guardar -->
+        <div>
+          <button class="btn-guardar" type="submit" [disabled]="datosFormGroup.invalid">
+            Guardar
+          </button>
+        </div>
+      }
+    </form>
+  </div>
+</p-panel>

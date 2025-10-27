@@ -1,0 +1,131 @@
+/* === TARJETA DEL FORMULARIO === */
+.form-card {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(102, 252, 241, 0.15);
+  padding: 25px;
+  backdrop-filter: blur(12px);
+  animation: fadeIn 0.6s ease;
+  max-width: 600px;
+  margin: auto;
+}
+
+/* === ENCABEZADO === */
+.form-card .p-panel-header {
+  color: #66fcf1;
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-align: center;
+  text-shadow: 0 0 10px rgba(102, 252, 241, 0.5);
+}
+
+/* === WRAPPER DEL FORMULARIO === */
+.form-wrapper {
+  margin-top: 20px;
+}
+
+/* === GRUPOS DE FORMULARIO === */
+.form-group {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 6px;
+  color: #c5c6c7;
+  font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid #45a29e;
+  border-radius: 12px;
+  padding: 10px 15px;
+  color: #fff;
+  outline: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #66fcf1;
+  box-shadow: 0 0 8px #66fcf1;
+}
+
+/* === TEXTAREA === */
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* === MENSAJES DE ERROR === */
+.error-message {
+  background: rgba(255, 0, 0, 0.15);
+  border-left: 5px solid #ff6b6b;
+  color: #ff6b6b;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  animation: shake 0.3s ease;
+}
+
+.error-text {
+  color: #ff6b6b;
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
+
+/* === BOTONES === */
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.form-actions button.p-button {
+  border-radius: 25px;
+  font-weight: bold;
+  padding: 8px 20px;
+  transition: all 0.3s ease;
+}
+
+.form-actions button.p-button:not(.p-button-secondary) {
+  background: #45a29e;
+  color: #0b0c10;
+}
+
+.form-actions button.p-button:not(.p-button-secondary):hover {
+  background: #66fcf1;
+  box-shadow: 0 0 12px #66fcf1;
+}
+
+.form-actions .p-button-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #66fcf1;
+  border: 2px solid #45a29e;
+}
+
+.form-actions .p-button-secondary:hover {
+  background: #45a29e;
+  color: #0b0c10;
+}
+
+/* === ANIMACIONES === */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}

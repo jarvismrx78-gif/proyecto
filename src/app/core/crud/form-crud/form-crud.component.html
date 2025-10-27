@@ -1,0 +1,86 @@
+<p-panel header="Ingrese datos">
+  <ng-template #header>
+    <div class="flex items-center gap-2">
+      <!-- puedes poner íconos o texto aquí -->
+    </div>
+  </ng-template>
+
+  <ng-template #icons>
+    <p-button icon="pi pi-times" rounded="true" (click)="onSalir()"></p-button>
+  </ng-template>
+
+  <div class="mb-3">
+    <div style="color:red">
+      {{ error() }}
+    </div>
+
+    <div>
+      {{ editando() }}
+    </div>
+
+    <form [formGroup]="datosFormGroup" (submit)="enviar()">
+      <!-- Nombre -->
+      <div>
+        <label for="name">Nombre:</label>
+        <input formControlName="name" type="text" id="name" placeholder="Nombre">
+        @if (hasError('name')) {
+          <div style="color:crimson;">{{ getErrorMessage('name') }}</div>
+        }
+      </div>
+
+      <br>
+
+      <!-- Email -->
+      <div>
+        <label for="email">Email:</label>
+        <input formControlName="email" type="email" id="email" placeholder="Correo electrónico">
+        @if (hasError('email')) {
+          <div style="color:crimson;">{{ getErrorMessage('email') }}</div>
+        }
+      </div>
+
+      <br>
+
+      <!-- Nombre de usuario -->
+      <div>
+        <label for="username">Nombre de usuario:</label>
+        <input formControlName="username" type="text" id="username" placeholder="Nombre de usuario">
+        @if (hasError('username')) {
+          <div style="color:crimson;">{{ getErrorMessage('username') }}</div>
+        }
+      </div>
+
+      <br>
+
+      <!-- Contraseña -->
+      <div>
+        <label for="password">Contraseña:</label>
+        <input formControlName="password" type="password" id="password" placeholder="Contraseña">
+        @if (hasError('password')) {
+          <div style="color:crimson;">{{ getErrorMessage('password') }}</div>
+        }
+      </div>
+
+      <br>
+
+      <!-- Tipo de usuario -->
+      <div>
+        <label for="tipoUsuario">Tipo de usuario:</label>
+        <select formControlName="tipoUsuario" id="tipoUsuario">
+          <option value="">Seleccione...</option>
+          <option value="admin">Administrador</option>
+          <option value="agente">Agente</option>
+        </select>
+        @if (hasError('tipoUsuario')) {
+          <div style="color:crimson;">{{ getErrorMessage('tipoUsuario') }}</div>
+        }
+      </div>
+
+      <br>
+
+      <div>
+        <button class="btn" [disabled]="datosFormGroup.invalid" (click)="guardar()">Guardar</button>
+      </div>
+    </form>
+  </div>
+</p-panel>

@@ -1,0 +1,90 @@
+<p-toast></p-toast>
+<p-confirmDialog></p-confirmDialog>
+<div class="card-container">
+  <div class="card">
+    <h2 class="card-title">Gestión de Usuarios</h2>
+
+    @if (error()) {
+      <div class="error-message">
+        ⚠️ Error: {{ error() }}
+      </div>
+    }
+
+    <div class="search-bar">
+      <input
+        type="text"
+        placeholder="Buscar por nombre"
+        [value]="filtro()"
+        (input)="onBuscar($event)"
+        class="input-busqueda"
+      />
+      <button class="btn-agregar" (click)="onAdd()">＋ Agregar</button>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Tipo de usuario</th>
+            <th>Usuario</th>
+            <th>Contraseña</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of usuariosPaginados(); track user.id) {
+            <tr>
+              <td>{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.tipoUsuario }}</td>
+              <td>{{ user.username }}</td>
+              <td>{{ user.password }}</td>
+              <td class="acciones">
+                <button class="btn-icon eliminar" (click)="onEliminar($event, user.id)">🗑️</button>
+                <button class="btn-icon editar" (click)="onEditar(user)">✏️</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="text-center text-muted">
+                No hay usuarios registrados
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <nav aria-label="Page navigation" class="pagination-container">
+      <ul class="pagination">
+        <li class="page-item" [class.disabled]="page() === 1">
+          <span class="page-link" (click)="prevPage()">&lt;</span>
+        </li>
+
+        @for (p of paginasArray(); track p) {
+          <li class="page-item" [class.active]="page() === p">
+            <span class="page-link" (click)="goToPage(p)">{{ p }}</span>
+          </li>
+        }
+
+        <li class="page-item" [class.disabled]="page() === totalPages()">
+          <span class="page-link" (click)="nextPage()">&gt;</span>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<!-- Modal -->
+@if (modal()) {
+  <div class="modal-overlay">
+    @if (formVisible) {
+      <app-form-user [data]="itemSelect()" (salir)="onClose()"></app-form-user>
+    }
+    @if (dialogVisible) {
+      <app-dialog texto="¿Estás seguro de eliminar?" (confirm)="confirmacion($event)"></app-dialog>
+    }
+  </div>
+}

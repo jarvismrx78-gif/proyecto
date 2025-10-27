@@ -1,0 +1,49 @@
+<p-panel header="Registrar Asistencia" class="form-card">
+  <ng-template #icons>
+    <p-button icon="pi pi-times" rounded="true" (click)="onSalir()"></p-button>
+  </ng-template>
+
+  <div class="form-wrapper">
+    @if (error()) {
+      <div class="error-message">⚠️ {{ error() }}</div>
+    }
+
+    <form [formGroup]="datosFormGroup" (submit)="guardar()">
+
+      <div class="form-group">
+        <label for="boletoId">ID del Boleto:</label>
+        <input id="boletoId" type="text" formControlName="boletoId" placeholder="Escanea o ingresa ID del boleto">
+        @if (hasError('boletoId')) { <div class="error-text">{{ getErrorMessage('boletoId') }}</div> }
+      </div>
+
+      <div class="form-group">
+        <label for="nombre">Nombre:</label>
+        <input id="nombre" type="text" formControlName="nombre" placeholder="Nombre del asistente">
+        @if (hasError('nombre')) { <div class="error-text">{{ getErrorMessage('nombre') }}</div> }
+      </div>
+
+      <div class="form-group">
+        <label for="fecha">Fecha:</label>
+        <input id="fecha" type="date" formControlName="fecha">
+        @if (hasError('fecha')) { <div class="error-text">{{ getErrorMessage('fecha') }}</div> }
+      </div>
+
+      <div class="form-group">
+        <label for="hora">Hora:</label>
+        <input id="hora" type="time" formControlName="hora">
+        @if (hasError('hora')) { <div class="error-text">{{ getErrorMessage('hora') }}</div> }
+      </div>
+
+      <div class="form-group">
+        <label for="confirmado">Confirmado:</label>
+        <input id="confirmado" type="checkbox" formControlName="confirmado">
+      </div>
+
+      <div class="form-actions">
+        <button pButton type="submit" label="💾 Guardar" [disabled]="datosFormGroup.invalid"></button>
+        <button pButton type="button" label="❌ Cancelar" class="p-button-secondary" (click)="onSalir()"></button>
+      </div>
+
+    </form>
+  </div>
+</p-panel>

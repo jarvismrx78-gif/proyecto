@@ -1,0 +1,172 @@
+/* === ESTILO GLOBAL === */
+.contenedor-muebles {
+  padding: 30px;
+  background: radial-gradient(circle at center, #0b0c10, #1f2833);
+  min-height: 100vh;
+  color: #e9e6e6;
+  font-family: "Poppins", sans-serif;
+}
+
+/* === ALERTA DE ERROR === */
+.alerta-error {
+  background: rgba(255, 0, 0, 0.15);
+  color: #ff6b6b;
+  border-left: 5px solid #ff6b6b;
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  animation: fadeIn 0.5s ease;
+}
+
+/* === BUSCADOR === */
+.barra-busqueda {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.barra-busqueda input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid #45a29e;
+  padding: 10px 15px;
+  border-radius: 25px;
+  color: #fff;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.barra-busqueda input:focus {
+  box-shadow: 0 0 10px #66fcf1;
+  border-color: #66fcf1;
+}
+
+.btn-agregar {
+  background: #45a29e;
+  color: #0b0c10;
+  border: none;
+  margin-left: 15px;
+  padding: 10px 18px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.btn-agregar:hover {
+  background: #66fcf1;
+  box-shadow: 0 0 12px #66fcf1;
+}
+
+/* === GRID DE MUEBLES === */
+.grid-muebles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.card-mueble {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 0 15px rgba(102, 252, 241, 0.15);
+  padding: 20px;
+  text-align: center;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(10px);
+  animation: fadeIn 0.6s ease;
+}
+
+.card-mueble:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 0 25px rgba(102, 252, 241, 0.5);
+}
+
+.card-header h3 {
+  color: #66fcf1;
+  text-shadow: 0 0 8px rgba(102, 252, 241, 0.6);
+  margin-bottom: 10px;
+}
+
+.card-body p {
+  color: #c5c6c7;
+  margin: 5px 0;
+}
+
+/* === BOTONES DE ACCIÓN === */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.btn-editar, .btn-eliminar {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: bold;
+}
+
+.btn-editar {
+  background: #66fcf1;
+  color: #0b0c10;
+}
+
+.btn-eliminar {
+  background: #ff5555;
+  color: #fff;
+}
+
+.btn-editar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #66fcf1;
+}
+
+.btn-eliminar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #ff5555;
+}
+
+/* === MENSAJE VACÍO === */
+.mensaje-vacio {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #aaa;
+  font-style: italic;
+}
+
+/* === PAGINACIÓN === */
+.paginacion {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.paginacion button {
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid #45a29e;
+  color: #66fcf1;
+  padding: 8px 14px;
+  margin: 0 5px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.paginacion button:hover {
+  background: #45a29e;
+  color: #0b0c10;
+}
+
+.paginacion .activo {
+  background: #66fcf1;
+  color: #0b0c10;
+  box-shadow: 0 0 10px #66fcf1;
+}
+
+/* === ANIMACIONES === */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}

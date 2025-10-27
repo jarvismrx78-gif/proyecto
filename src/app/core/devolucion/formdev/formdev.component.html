@@ -1,0 +1,52 @@
+<p-panel header="Devolución de Salón" class="form-card">
+  <ng-template #icons>
+    <p-button icon="pi pi-times" rounded="true" (click)="onSalir()"></p-button>
+  </ng-template>
+
+  <div class="form-wrapper">
+    @if (error()) {
+      <div class="error-message">⚠️ {{ error() }}</div>
+    }
+
+    <form [formGroup]="datosFormGroup" (submit)="guardar()">
+
+      <div class="form-group">
+        <label for="salon">Salón:</label>
+        <input id="salon" type="text" formControlName="salon" placeholder="Nombre del salón">
+        @if (hasError('salon')) { <div class="error-text">{{ getErrorMessage('salon') }}</div> }
+      </div>
+
+      <div class="form-group">
+        <label for="agente">Agente:</label>
+        <input id="agente" type="text" formControlName="agente" placeholder="Nombre del agente">
+        @if (hasError('agente')) { <div class="error-text">{{ getErrorMessage('agente') }}</div> }
+      </div>
+
+      <div class="form-group">
+        <label for="fechaDevolucion">Fecha de Devolución:</label>
+        <input id="fechaDevolucion" type="date" formControlName="fechaDevolucion">
+        @if (hasError('fechaDevolucion')) { <div class="error-text">{{ getErrorMessage('fechaDevolucion') }}</div> }
+      </div>
+
+      <div class="form-group">
+        <label for="estado">Estado:</label>
+        <select id="estado" formControlName="estado">
+          <option value="pendiente">Pendiente</option>
+          <option value="devuelto">Devuelto</option>
+        </select>
+        @if (hasError('estado')) { <div class="error-text">{{ getErrorMessage('estado') }}</div> }
+      </div>
+
+      <div class="form-group">
+        <label for="observaciones">Observaciones:</label>
+        <textarea id="observaciones" formControlName="observaciones" placeholder="Opcional"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button pButton type="submit" label="💾 Guardar" [disabled]="datosFormGroup.invalid"></button>
+        <button pButton type="button" label="❌ Cancelar" class="p-button-secondary" (click)="onSalir()"></button>
+      </div>
+
+    </form>
+  </div>
+</p-panel>

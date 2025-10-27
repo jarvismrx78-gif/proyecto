@@ -1,0 +1,68 @@
+<p-panel header="Ingrese Publicidad" class="form-card">
+  <ng-template #icons>
+    <p-button icon="pi pi-times" rounded="true" (click)="onSalir()"></p-button>
+  </ng-template>
+
+  <div class="form-wrapper">
+    @if (error()) {
+      <div class="error-message">
+        ⚠️ {{ error() }}
+      </div>
+    }
+
+    <form [formGroup]="datosFormGroup" (submit)="guardar()">
+
+      <!-- Salón -->
+      <div class="form-group">
+        <label for="salon">Salón:</label>
+        <input id="salon" type="text" formControlName="salon" placeholder="Nombre del salón">
+        @if (hasError('salon')) {
+          <div class="error-text">{{ getErrorMessage('salon') }}</div>
+        }
+      </div>
+
+      <!-- Evento -->
+      <div class="form-group">
+        <label for="eventoId">Evento:</label>
+        <input id="eventoId" type="text" formControlName="eventoId" placeholder="ID o nombre del evento">
+        @if (hasError('eventoId')) {
+          <div class="error-text">{{ getErrorMessage('eventoId') }}</div>
+        }
+      </div>
+
+      <!-- Descripción -->
+      <div class="form-group">
+        <label for="descripcion">Descripción:</label>
+        <textarea id="descripcion" formControlName="descripcion" placeholder="Descripción de la publicidad"></textarea>
+        @if (hasError('descripcion')) {
+          <div class="error-text">{{ getErrorMessage('descripcion') }}</div>
+        }
+      </div>
+
+      <!-- Fecha Inicio -->
+      <div class="form-group">
+        <label for="fechaInicio">Fecha Inicio:</label>
+        <input id="fechaInicio" type="date" formControlName="fechaInicio">
+        @if (hasError('fechaInicio')) {
+          <div class="error-text">{{ getErrorMessage('fechaInicio') }}</div>
+        }
+      </div>
+
+      <!-- Fecha Fin -->
+      <div class="form-group">
+        <label for="fechaFin">Fecha Fin:</label>
+        <input id="fechaFin" type="date" formControlName="fechaFin">
+        @if (hasError('fechaFin')) {
+          <div class="error-text">{{ getErrorMessage('fechaFin') }}</div>
+        }
+      </div>
+
+      <!-- Botones -->
+      <div class="form-actions">
+        <button pButton type="submit" label="💾 Guardar" [disabled]="datosFormGroup.invalid"></button>
+        <button pButton type="button" label="❌ Cancelar" class="p-button-secondary" (click)="onSalir()"></button>
+      </div>
+
+    </form>
+  </div>
+</p-panel>

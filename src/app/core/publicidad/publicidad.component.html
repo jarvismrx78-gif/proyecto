@@ -1,0 +1,53 @@
+<div class="card-container">
+  <div class="card">
+    <h2>Publicidad de Salones con Eventos</h2>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Buscar..." [value]="filtro()" (input)="onBuscar($event)" />
+      <button (click)="onAdd()">＋ Agregar</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Salón</th>
+          <th>Evento</th>
+          <th>Descripción</th>
+          <th>Inicio</th>
+          <th>Fin</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (p of publicidadesPaginadas(); track p.id) {
+          <tr>
+            <td>{{ p.salon }}</td>
+            <td>{{ p.eventoId }}</td>
+            <td>{{ p.descripcion }}</td>
+            <td>{{ p.fechaInicio }}</td>
+            <td>{{ p.fechaFin }}</td>
+            <td>
+              <button (click)="onEditar(p)">✏️</button>
+              <button (click)="onEliminar($event, p.id)">🗑️</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6">No hay registros</td></tr>
+        }
+      </tbody>
+    </table>
+
+    <!-- Paginación -->
+    <nav>
+      <span (click)="prevPage()">&lt;</span>
+      @for (p of paginasArray(); track p) {
+        <span (click)="goToPage(p)" [class.active]="page() === p">{{ p }}</span>
+      }
+      <span (click)="nextPage()">&gt;</span>
+    </nav>
+  </div>
+</div>
+
+@if (modal()) {
+  <app-form-publi [data]="itemSelect()" (salir)="onClose()"></app-form-publi>
+}

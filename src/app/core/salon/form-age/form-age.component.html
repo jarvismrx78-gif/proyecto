@@ -1,0 +1,89 @@
+<p-panel header="Ingrese datos">
+  <ng-template #header>
+    <div class="flex items-center gap-2">
+      <!-- Aquí puedes agregar íconos o texto si quieres -->
+    </div>
+  </ng-template>
+
+  <ng-template #icons>
+    <button icon="pi pi-times" rounded="true" (click)="onSalir()"></button>
+  </ng-template>
+
+  <div class="mb-3">
+    <div style="color:red">
+      {{ error() }}
+    </div>
+
+    <div>
+      {{ editando() }}
+    </div>
+
+    <form [formGroup]="datosFormGroup" (submit)="enviar()">
+      @if (datosFormGroup) {
+        <!-- Nombre -->
+        <div>
+          <label for="nombre">Nombre del salón:</label>
+          <input formControlName="nombre" type="text" id="nombre" placeholder="Ingrese el nombre del salón">
+          @if (hasError('nombre')) {
+            <div style="color:crimson;">{{ getErrorMessage('nombre') }}</div>
+          }
+        </div>
+
+        <br>
+
+        <!-- Descripción -->
+        <div>
+          <label for="descripcion">Descripción:</label>
+          <textarea formControlName="descripcion" id="descripcion" placeholder="Descripción del salón"></textarea>
+          @if (hasError('descripcion')) {
+            <div style="color:crimson;">{{ getErrorMessage('descripcion') }}</div>
+          }
+        </div>
+
+        <br>
+
+        <!-- Celular -->
+        <div>
+          <label for="celular">Celular de contacto:</label>
+          <input formControlName="celular" type="text" id="celular" placeholder="Número de celular">
+          @if (hasError('celular')) {
+            <div style="color:crimson;">{{ getErrorMessage('celular') }}</div>
+          }
+        </div>
+
+        <br>
+
+        <!-- Imagen -->
+        <div>
+          <label for="imagen">URL de imagen:</label>
+          <input formControlName="imagen" type="text" id="imagen" placeholder="https://example.com/imagen.jpg">
+          @if (hasError('imagen')) {
+            <div style="color:crimson;">{{ getErrorMessage('imagen') }}</div>
+          }
+        </div>
+
+        <br>
+
+        <!-- Vista previa -->
+        @if (datosFormGroup.get('imagen')?.value) {
+          <div>
+            <label>Vista previa:</label>
+            <img
+              [src]="datosFormGroup.get('imagen')?.value"
+              alt="Vista previa"
+              width="120"
+              height="100"
+              style="border-radius: 10px; border: 1px solid #ccc;"
+            />
+          </div>
+        }
+
+        <br>
+
+        <div>
+          <button class="btn" type="submit" [disabled]="datosFormGroup.invalid">Guardar</button>
+        </div>
+      }
+    </form>
+  </div>
+</p-panel>

@@ -1,0 +1,152 @@
+
+
+<!-- Sidebar del sistema -->
+<nav class="sidebar">
+  <div class="sidebar-header">
+    <h2>Mi Sistema</h2>
+  </div>
+
+  <ul class="menu-list">
+    <li>
+      <a routerLink="/usuarios">
+        <span class="icon">👤</span>
+        <span class="title">Usuarios</span>
+      </a>
+    </li>
+    <li>
+      <a routerLink="/muebles">
+        <span class="icon">🛋️</span>
+        <span class="title">Muebles</span>
+      </a>
+    </li>
+    <li>
+      <a routerLink="/eventos">
+        <span class="icon">🎉</span>
+        <span class="title">Eventos</span>
+      </a>
+    </li>
+    <li>
+      <a routerLink="/manteles">
+        <span class="icon">🧵</span>
+        <span class="title">Manteles</span>
+      </a>
+    </li>
+    <li>
+      <a routerLink="/publicidad">
+        <span class="icon">🔊</span>
+        <span class="title">Publicidad</span>
+      </a>
+    </li>
+    <li>
+      <a routerLink="/devolucion">
+        <span class="icon">🔃</span>
+        <span class="title">Devolucion</span>
+      </a>
+    </li>
+    <li>
+      <a routerLink="/boleto">
+        <span class="icon">🏷️</span>
+        <span class="title">Boleto</span>
+      </a>
+    </li>
+    <li>
+      <a routerLink="/asistencia">
+        <span class="icon">🚸</span>
+        <span class="title">Asistencia</span>
+      </a>
+    </li>
+    <li>
+      <a routerLink="/salones">
+        <span class="icon">🌉</span>
+        <span class="title">Salones</span>
+      </a>
+    </li>
+  </ul>
+
+  <div class="sidebar-footer">
+    <a routerLink="/logout">
+      <span class="icon">🚪</span>
+      <span class="title">Salir</span>
+    </a>
+  </div>
+</nav>
+
+
+<!--
+<input
+  type="text"
+  placeholder="Buscar por nombre"
+  [value]="filtro()"
+  (input)="onBuscar($event)"
+  class="input-busqueda"
+/>
+
+<button (click)="onAdd()">+</button>
+
+
+<table class="table table-success table-striped">
+  <thead>
+    <tr>
+      <!--<th scope="col">Id</th>
+      <th scope="col">Nombre</th>
+      <th scope="col">Correo</th>
+      <th scope="col">Tipo de usuario</th>
+      <th scope="col">Nombre de usuario</th>
+      <th scope="col">Contraseña</th>
+      <th scope="col">Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (user of usuariosPaginados(); track user.id) {
+      <tr>
+        <!--<th scope="row">{{ user.id }}</th>
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.tipoUsuario }}</td>
+        <td>{{ user.username }}</td>
+        <td>{{ user.password }}</td>
+        <td>
+          <button (click)="onEliminar($event, user.id)">🚮</button>
+          <button (click)="onEditar(user)">editar</button>
+        </td>
+      </tr>
+    } @empty {
+      <tr>
+        <td colspan="6" class="text-center text-muted">
+          No hay usuarios registrados
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<nav aria-label="Page navigation">
+  <ul class="pagination">
+    <li class="page-item" [class.disabled]="page() === 1">
+      <span class="page-link" (click)="prevPage()">&lt;</span>
+    </li>
+
+    @for (p of paginasArray(); track p) {
+      <li class="page-item" [class.active]="page() === p">
+        <span class="page-link" (click)="goToPage(p)">{{ p }}</span>
+      </li>
+    }
+
+    <li class="page-item" [class.disabled]="page() === totalPages()">
+      <span class="page-link" (click)="nextPage()">&gt;</span>
+    </li>
+  </ul>
+</nav>
+
+<!-- 🪟 Modal 
+@if (modal()) {
+  <div class="modal-overlay">
+    @if (formVisible) {
+      <app-form-crud [data]="itemSelect()" (salir)="onClose()"></app-form-crud>
+    }
+    @if (dialogVisible) {
+      <app-dialog texto="¿Estás seguro de eliminar?" (confirm)="confirmacion($event)"></app-dialog>
+    }
+  </div>
+}
+-->

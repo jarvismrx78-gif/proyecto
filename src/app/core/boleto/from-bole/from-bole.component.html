@@ -1,0 +1,59 @@
+<p-panel header="Venta de Boletos" class="form-card">
+  <ng-template #icons>
+    <p-button icon="pi pi-times" rounded="true" (click)="onSalir()"></p-button>
+  </ng-template>
+
+  <div class="form-wrapper">
+    @if (error()) {
+      <div class="error-message">
+        ⚠️ {{ error() }}
+      </div>
+    }
+
+    <form [formGroup]="datosFormGroup" (submit)="guardar()">
+
+      <!-- Evento -->
+      <div class="form-group">
+        <label for="eventoId">Evento:</label>
+        <input id="eventoId" type="text" formControlName="eventoId" placeholder="ID o nombre del evento">
+        @if (hasError('eventoId')) {
+          <div class="error-text">{{ getErrorMessage('eventoId') }}</div>
+        }
+      </div>
+
+      <!-- Comprador -->
+      <div class="form-group">
+        <label for="comprador">Comprador:</label>
+        <input id="comprador" type="text" formControlName="comprador" placeholder="Nombre del comprador">
+        @if (hasError('comprador')) {
+          <div class="error-text">{{ getErrorMessage('comprador') }}</div>
+        }
+      </div>
+
+      <!-- Cantidad -->
+      <div class="form-group">
+        <label for="cantidad">Cantidad de boletos:</label>
+        <input id="cantidad" type="number" formControlName="cantidad" min="1">
+        @if (hasError('cantidad')) {
+          <div class="error-text">{{ getErrorMessage('cantidad') }}</div>
+        }
+      </div>
+
+      <!-- Fecha de Compra -->
+      <div class="form-group">
+        <label for="fechaCompra">Fecha de Compra:</label>
+        <input id="fechaCompra" type="date" formControlName="fechaCompra">
+        @if (hasError('fechaCompra')) {
+          <div class="error-text">{{ getErrorMessage('fechaCompra') }}</div>
+        }
+      </div>
+
+      <!-- Botones -->
+      <div class="form-actions">
+        <button pButton type="submit" label="💾 Guardar" [disabled]="datosFormGroup.invalid"></button>
+        <button pButton type="button" label="❌ Cancelar" class="p-button-secondary" (click)="onSalir()"></button>
+      </div>
+
+    </form>
+  </div>
+</p-panel>

@@ -1,0 +1,84 @@
+<div class="card-container">
+  <div class="card">
+    <h2 class="card-title">📅 Gestión de Eventos</h2>
+
+    @if (error()) {
+      <div class="error-message">
+        ⚠️ {{ error() }}
+      </div>
+    }
+
+    <div class="search-bar">
+      <input
+        type="text"
+        placeholder="Buscar por nombre de evento, salón o descripción"
+        [value]="filtro()"
+        (input)="onBuscar($event)"
+        class="input-busqueda"
+      />
+      <button class="btn-agregar" (click)="onAdd()">＋ Agregar</button>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Evento</th>
+            <th>Salón</th>
+            <th>Descripción</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (e of eventosPaginados(); track e.id) {
+            <tr>
+              <td>{{ e.nombreEvento }}</td>
+              <td>{{ e.nombreSalon }}</td>
+              <td>{{ e.descripcion }}</td>
+              <td class="acciones">
+                <button class="btn-icon eliminar" (click)="onEliminar($event, e.id)">🗑️</button>
+                <button class="btn-icon editar" (click)="onEditar(e)">✏️</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="text-center text-muted">
+                No hay eventos registrados
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <nav aria-label="Page navigation" class="pagination-container">
+      <ul class="pagination">
+        <li class="page-item" [class.disabled]="page() === 1">
+          <span class="page-link" (click)="prevPage()">&lt;</span>
+        </li>
+
+        @for (p of paginasArray(); track p) {
+          <li class="page-item" [class.active]="page() === p">
+            <span class="page-link" (click)="goToPage(p)">{{ p }}</span>
+          </li>
+        }
+
+        <li class="page-item" [class.disabled]="page() === totalPages()">
+          <span class="page-link" (click)="nextPage()">&gt;</span>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<!-- Modal -->
+@if (modal()) {
+  <div class="modal-overlay">
+    @if (formVisible) {
+      <app-form-even [data]="itemSelect()" (salir)="onClose()"></app-form-even>
+    }
+    @if (dialogVisible) {
+      <app-dialog texto="¿Estás seguro de eliminar?" (confirm)="confirmacion($event)"></app-dialog>
+    }
+  </div>
+}

@@ -1,0 +1,62 @@
+<div class="contenedor-muebles">
+  @if (error()) {
+    <div class="alerta-error">
+      ⚠️ Error: {{ error() }}
+    </div>
+  }
+
+  <div class="barra-busqueda">
+    <input
+      type="text"
+      placeholder="🔍 Buscar por material..."
+      [value]="filtro()"
+      (input)="onBuscar($event)"
+    />
+    <button class="btn-agregar" (click)="onAdd()">＋ Agregar</button>
+  </div>
+
+  <div class="grid-muebles">
+    @for (mueble of mueblesPaginados(); track mueble.id) {
+      <div class="card-mueble">
+        <div class="card-header">
+          <h3>{{ mueble.material }}</h3>
+        </div>
+        <div class="card-body">
+          <p><strong>Cantidad:</strong> {{ mueble.cantidad }}</p>
+          <p><strong>Precio Unitario:</strong> Bs {{ mueble.precioU }}</p>
+        </div>
+        <div class="card-footer">
+          <button class="btn-editar" (click)="onEditar(mueble)">✏️ Editar</button>
+          <button class="btn-eliminar" (click)="onEliminar($event, mueble.id)">🗑️ Eliminar</button>
+        </div>
+      </div>
+    } @empty {
+      <div class="mensaje-vacio">No hay muebles registrados 🪑</div>
+    }
+  </div>
+
+  <nav aria-label="Page navigation" class="paginacion">
+    <button (click)="prevPage()" [disabled]="page() === 1">&lt;</button>
+    @for (p of paginasArray(); track p) {
+      <button
+        class="btn-pagina"
+        [class.activo]="page() === p"
+        (click)="goToPage(p)"
+      >
+        {{ p }}
+      </button>
+    }
+    <button (click)="nextPage()" [disabled]="page() === totalPages()">&gt;</button>
+  </nav>
+
+  @if (modal()) {
+    <div class="modal-overlay">
+      @if (formVisible) {
+        <app-formmueble [data]="itemSelect()" (salir)="onClose()"></app-formmueble>
+      }
+      @if (dialogVisible) {
+        <app-dialog texto="¿Estás seguro de eliminar?" (confirm)="confirmacion($event)"></app-dialog>
+      }
+    </div>
+  }
+</div>

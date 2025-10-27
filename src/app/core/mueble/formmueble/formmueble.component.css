@@ -1,0 +1,109 @@
+/* === CONTENEDOR GENERAL === */
+.panel-datos {
+  background: radial-gradient(circle at center, #0b0c10, #1f2833);
+  color: #e9e6e6;
+  font-family: "Poppins", sans-serif;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(102, 252, 241, 0.1);
+  max-width: 500px;
+  margin: 40px auto;
+  animation: fadeIn 0.6s ease;
+  backdrop-filter: blur(10px);
+}
+
+/* === CABECERA DEL PANEL === */
+.panel-datos ::ng-deep .p-panel-header {
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  border-radius: 15px 15px 0 0;
+  color: #66fcf1;
+  font-weight: bold;
+  text-shadow: 0 0 8px rgba(102, 252, 241, 0.5);
+}
+
+/* === BOTÓN CERRAR === */
+.panel-datos ::ng-deep .p-panel-icons button {
+  background: none;
+  border: none;
+  color: #66fcf1;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.panel-datos ::ng-deep .p-panel-icons button:hover {
+  color: #ff6b6b;
+  transform: rotate(90deg);
+}
+
+/* === FORMULARIO === */
+.formulario {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* === ETIQUETAS === */
+.formulario label {
+  font-weight: 600;
+  color: #66fcf1;
+  display: block;
+  margin-bottom: 5px;
+}
+
+/* === CAMPOS DE TEXTO === */
+.formulario input {
+  width: 100%;
+  padding: 10px 15px;
+  border-radius: 25px;
+  border: 2px solid #45a29e;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.formulario input:focus {
+  border-color: #66fcf1;
+  box-shadow: 0 0 12px #66fcf1;
+}
+
+/* === MENSAJE DE ERROR === */
+.error-texto {
+  color: #ff6b6b;
+  font-size: 0.9rem;
+  margin-top: 5px;
+  font-style: italic;
+  animation: fadeIn 0.4s ease;
+}
+
+/* === BOTÓN GUARDAR === */
+.btn-guardar {
+  background: #45a29e;
+  color: #0b0c10;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-guardar:hover {
+  background: #66fcf1;
+  box-shadow: 0 0 12px #66fcf1;
+  transform: scale(1.05);
+}
+
+.btn-guardar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* === ANIMACIÓN === */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,45 @@
+<p-panel header="Ingrese datos" class="form-card">
+  <ng-template #icons>
+    <p-button icon="pi pi-times" rounded="true" (click)="onSalir()"></p-button>
+  </ng-template>
+
+  <div class="form-wrapper">
+    @if (error()) {
+      <div class="error-message">
+        ⚠️ {{ error() }}
+      </div>
+    }
+
+    <form [formGroup]="datosFormGroup" (submit)="enviar()">
+      @if (datosFormGroup) {
+        <div class="form-group">
+          <label for="nombreEvento">Nombre del evento:</label>
+          <input formControlName="nombreEvento" type="text" id="nombreEvento" placeholder="Nombre del evento">
+          @if (hasError('nombreEvento')) {
+            <div class="error-text">{{ getErrorMessage('nombreEvento') }}</div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="nombreSalon">Nombre del salón:</label>
+          <input formControlName="nombreSalon" type="text" id="nombreSalon" placeholder="Nombre del salón">
+          @if (hasError('nombreSalon')) {
+            <div class="error-text">{{ getErrorMessage('nombreSalon') }}</div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="descripcion">Descripción:</label>
+          <textarea formControlName="descripcion" id="descripcion" placeholder="Descripción del evento"></textarea>
+          @if (hasError('descripcion')) {
+            <div class="error-text">{{ getErrorMessage('descripcion') }}</div>
+          }
+        </div>
+
+        <div class="form-actions">
+          <button class="btn-guardar" type="submit" [disabled]="datosFormGroup.invalid">💾 Guardar</button>
+        </div>
+      }
+    </form>
+  </div>
+</p-panel>
